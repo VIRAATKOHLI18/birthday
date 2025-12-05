@@ -1,10 +1,13 @@
 .app {
   min-height: 100vh;
   width: 100%;
+  cursor: none;
 }
 
 .main-content {
   width: 100%;
+  position: relative;
+  z-index: 2;
   animation: fadeIn 1s ease-out;
 }
 
@@ -24,7 +27,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: transparent;
   overflow: hidden;
   padding: 40px 20px;
 }
@@ -34,7 +37,7 @@
   position: absolute;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
   animation: moveBackground 20s linear infinite;
 }
@@ -72,16 +75,39 @@
   font-weight: 700;
   color: #fff;
   margin-bottom: 20px;
-  text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-  animation: glow 3s ease-in-out infinite;
+  text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(45deg, #fff, #ffd700, #fff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 3s ease-in-out infinite, floatTitle 4s ease-in-out infinite, shimmer 3s linear infinite;
 }
 
 @keyframes glow {
   0%, 100% {
-    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    filter: drop-shadow(0 5px 20px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.3));
   }
   50% {
-    text-shadow: 0 5px 30px rgba(255, 255, 255, 0.4), 0 0 50px rgba(255, 255, 255, 0.2);
+    filter: drop-shadow(0 5px 30px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 80px rgba(255, 215, 0, 0.3));
+  }
+}
+
+@keyframes floatTitle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
   }
 }
 
@@ -122,7 +148,7 @@
 }
 
 .app-footer {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: transparent;
   padding: 80px 20px;
   text-align: center;
   position: relative;
@@ -136,7 +162,7 @@
   left: 0;
   right: 0;
   height: 100px;
-  background: linear-gradient(to bottom, rgba(102, 126, 234, 0) 0%, rgba(102, 126, 234, 1) 100%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%);
 }
 
 .footer-content {
